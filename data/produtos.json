@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "nome": "Ração Cachorro",
+        "tipo": "Cães adultos",
+        "preco": 89.90,
+        "quantidadeVendido": 67,
+        "avaliacao": 4.2,
+        "foto": "../image/pet-food.png",
+        "fotoAlt": "Foto ração cachorro"
+    },
+    {
+        "id": 2,
+        "nome": "Mordedor Canino",
+        "tipo": "Cães filhotes",
+        "preco": 49.99,
+        "quantidadeVendido": 101,
+        "avaliacao": 4.6,
+        "foto": "../image/dog-toy.png",
+        "fotoAlt": "Foto brinquedo cachorro"
+    },
+    {
+        "id": 3,
+        "nome": "Arranhador",
+        "tipo": "Gatos filhotes",
+        "preco": 120.00,
+        "quantidadeVendido": 29,
+        "avaliacao": 4.0,
+        "foto": "../image/cat-toy.png",
+        "fotoAlt": "Foto brinquedo gato"
+    },
+    {
+        "id": 4,
+        "nome": "Vermífugo",
+        "tipo": "Remedios",
+        "preco": "16.50",
+        "quantidadeVendido": 1000,
+        "avaliacao": 5.0,
+        "foto": "../image/medicine.png",
+        "fotoAlt": "Foto remedio para pets"
+    },
+    {
+        "id": 5,
+        "nome": "Shampoo",
+        "tipo": "Higiene",
+        "preco": "18.99",
+        "quantidadeVendido": 259,
+        "avaliacao": 5.0,
+        "foto": "../image/medicine.png",
+        "fotoAlt": "Foto shampoo para pets"
+    },
+    {
+        "id": 6,
+        "nome": "Condicionador",
+        "tipo": "Higiene",
+        "preco": "20.00",
+        "quantidadeVendido": 106,
+        "avaliacao": 5.0,
+        "foto": "../image/medicine.png",
+        "fotoAlt": "Foto condicionador para pets"
+    }
+]

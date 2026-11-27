@@ -762,6 +762,40 @@ form h3 {
     width: 100%;
 }
 
+.grid-campo {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    display: grid;
+}
+
+.form-acoes {
+    justify-content: space-between;
+    margin-top: 8px;
+    display: flex;
+}
+
+.agendamento {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+/* Etapas */
+.etapa {
+    display: none;
+}
+
+.etapa.ativa {
+    display: block;
+}
+
+/* Botões */
+form button {
+    cursor: pointer;
+    padding: 12px 20px;
+    border-radius: 10px;
+}
+
 /* PÁGINA CARRINHO (carrinho.html) */
 
 .layout-carrinho {

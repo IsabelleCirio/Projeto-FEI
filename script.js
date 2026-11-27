@@ -1,102 +1,6 @@
 //Uso de ia para usar a API localStorage para armazenar os 
 // produtos do carrinho
 
-//Array-objeto dos planos do site
-const planos = [
-    {
-        nome: "Carinho",
-        preço: "79,90",
-        beneficios: {
-            consultasAno: 2,
-            descontoLoja: 0.1,
-            //Isso após a utilização das consultas ao ano
-            descontoExamesComplexos: 0.15,
-            vacinasEssenciaisInc: true,
-            banhoMensalDesc: 0.2
-        }
-    },
-    {
-        nome: "Básico",
-        preço: 49.90,
-        beneficios: {
-            consultasAno: 2,
-            descontoLoja: 0.05,
-            //Isso após a utilização das consultas ao ano
-            descontoExamesComplexos: 0.01,
-            vacinasEssenciaisInc: false,
-            banhoMensalDesc: 0.15
-        }
-    }
-]
-
-//Array-objeto com produtos do site
-const produtos = [
-    {
-        nome: "Ração Cachorro",
-        tipo: "Cães adultos",
-        preco: "89.90",
-        quantidadeVendido: "67",
-        avaliacao: "4.2",
-        foto: "../image/pet-food.png",
-        fotoAlt: "Foto ração cachorro"
-    },
-    {
-        nome: "Mordedor Canino",
-        tipo: "Cães filhotes",
-        preco: "49.99",
-        quantidadeVendido: "101",
-        avaliacao: "4.6",
-        foto: "../image/dog-toy.png",
-        fotoAlt: "Foto brinquedo cachorro"
-    },
-    {
-        nome: "Arranhador",
-        tipo: "Gatos filhotes",
-        preco: "120.00",
-        quantidadeVendido: "29",
-        avaliacao: "4.0",
-        foto: "../image/cat-toy.png",
-        fotoAlt: "Foto brinquedo gato"
-    },
-    {
-        nome: "Vermífugo",
-        tipo: "Cães e gatos",
-        preco: "16.50",
-        quantidadeVendido: "1000",
-        avaliacao: "5.0",
-        foto: "../image/medicine.png",
-        fotoAlt: "Foto remedio para pets"
-    }
-]
-
-
-//Array-objeto com informações do usuario
-let usuario = {
-    nome: "João",
-    telefone: "(11) 98765-4321",
-    email: "joao@email.com",
-    pets: [{
-            nome: "Bento",
-            especie: "cachorro",
-            idade: 4,
-            porte: "Grande", 
-            peso: 31.5,
-            dificuldades: "Tem um pouco de medo de secador e fica ansioso perto de cães muito agitados.",
-            preferencias: "Adora petiscos de frango, bolinha azul e carinho atrás das orelhas.",
-            pelagem: "longa",
-            sexo: 'M'
-        }, 
-        {
-            nome: "Lua",
-            especie: "gato",
-            idade: 2,
-            sexo: 'F'
-        }],
-    /* @type {{ nome: String, tipo: String, preco: String, quantidadeVendido: String, avaliacao: String, foto: String, fotoAlt: String }[]} */
-    carrinho: [],
-    plano: planos[0]
-};
-
 
 //Função fetch para acrescentar o header para todas as páginas
 //Evita repetição de código
@@ -177,12 +81,18 @@ function filtrar() {
 
 //função para colocar os produtos do nosso array-objeto no HTML de loja
 //IA usada somente para entender como relacionar filtrar com colocarProdutosLoja
-function colocarProdutosLoja(filtro = "todos") {
+async function colocarProdutosLoja(filtro = "todos") {
+    const resposta = await fetch("../data/produtos.json")
+
+    const dados = await resposta.json();
+
+    console.log(dados)
+
     const itensProdutos = document.querySelector(".grid-produtos");
 
     itensProdutos.innerHTML = "";
 
-    const produtosFiltrados = (filtro == "todos") ? produtos : produtos.filter(produto => produto.tipo.toLowerCase().includes(filtro))
+    const produtosFiltrados = (filtro == "todos") ? dados : dados.filter(produto => produto.tipo.toLowerCase().includes(filtro))
 
     produtosFiltrados.forEach(produto => {
         let artigo = document.createElement("article");
@@ -371,18 +281,22 @@ function mostrarQuantidadeCarrinho(produto) {
 }
 
 //Mostra as informações da conta na página conta
-function mostrarInformacoesConta() {
+async function mostrarInformacoesConta() {
+    const resposta = await fetch("../data/usuario.json")
+
+    const dados = await resposta.json();
+
     const nomePlano = document.getElementById("planoNome")
-    nomePlano.textContent = usuario.plano.nome
+    nomePlano.textContent = dados.plano.nome
 
     const valorPlano = document.getElementById("valorPlano")
-    valorPlano.textContent = "R$ " + (usuario.plano.preço)
+    valorPlano.textContent = "R$ " + (dados.plano.preço)
 
     const animaisNome = document.getElementById("animais")
     let textoPets = "";
-    let qntdPets = usuario.pets.length
+    let qntdPets = dados.pets.length
     
-    usuario.pets.forEach((animal, index) => {
+    dados.pets.forEach((animal, index) => {
         if (index === qntdPets - 2) {
             textoPets += animal.nome + " e "
         } else if (index === qntdPets - 1) {
@@ -394,16 +308,130 @@ function mostrarInformacoesConta() {
     animaisNome.textContent = "Cuidado completo para " + textoPets
 
     const inputNome = document.getElementById("inputNome")
-    inputNome.value = usuario.nome
+    inputNome.value = dados.nome
 
     const inputEmail = document.getElementById("inputEmail")
-    inputEmail.value = usuario.email
+    inputEmail.value = dados.email
 
     const inputTelefone = document.getElementById("inputTelefone")
-    inputTelefone.value = usuario.telefone
+    inputTelefone.value = dados.telefone
 }
 
-//Altera as informações na página conta (NÃO FINALIZADO)
-// function alterarInformacoesConta() {
-    
-// }
+
+let etapaAtual = 1;
+
+const totalEtapas = 3;
+
+// Controla a exibição das etapas
+function mostrarEtapa(numero) {
+
+    document.querySelectorAll(".etapa").forEach(etapa => {
+        etapa.hidden = true;
+        etapa.classList.remove("ativa");
+    });
+
+    const proxima = document.getElementById(`etapa${numero}`);
+
+    proxima.hidden = false;
+    proxima.classList.add("ativa");
+
+    etapaAtual = numero;
+
+    atualizarPercurso();
+}
+
+
+// Atualiza os indicadores Pet, Data e Detalhes
+function atualizarPercurso() {
+
+    const indicadores = document.querySelectorAll(".percurso > span");
+
+    indicadores.forEach((indicador, index) => {
+
+        const numero = index + 1;
+
+        indicador.classList.toggle("feito", numero <= etapaAtual);
+        indicador.classList.toggle("atual", numero === etapaAtual);
+
+    });
+}
+
+
+// Avançar
+function proximaEtapa() {
+
+    // Verifica se um pet foi selecionado
+    if (etapaAtual === 1) {
+
+        const petSelecionado = document.querySelector(
+            'input[name="pet"]:checked'
+        );
+
+        if (!petSelecionado) {
+            alert("Selecione um animal para continuar.");
+            return;
+        }
+    }
+
+    // Verifica se a data foi preenchida
+    if (etapaAtual === 2) {
+
+        const data = document.getElementById("dataConsulta").value;
+
+        if (!data) {
+            alert("Selecione uma data para a consulta.");
+            return;
+        }
+
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+
+        const dataEscolhida = new Date(data + "T00:00:00");
+
+        if (dataEscolhida < hoje) {
+            alert("Escolha uma data válida.");
+            return;
+        }
+    }
+
+    if (etapaAtual < totalEtapas) {
+        mostrarEtapa(etapaAtual + 1);
+    }
+}
+
+
+// Voltar
+function voltarEtapa() {
+
+    if (etapaAtual > 1) {
+        mostrarEtapa(etapaAtual - 1);
+    }
+}
+
+
+// Finalizar agendamento
+function finalizarAgendamento() {
+
+    const agendamento = {
+
+        pet: document.querySelector(
+            'input[name="pet"]:checked'
+        ).value,
+
+        data: document.getElementById("dataConsulta").value,
+
+        horario: document.getElementById("horarioConsulta").value,
+
+        servico: document.getElementById("servicoConsulta").value,
+
+        prazoRetirada: document.getElementById("prazoRetirada").value,
+
+        observacoes: document.getElementById("observacoesConsulta").value
+
+    };
+
+    console.log("Agendamento realizado:", agendamento);
+
+    alert("Agendamento preenchido com sucesso!");
+
+}

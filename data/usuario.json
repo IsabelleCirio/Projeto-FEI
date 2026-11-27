@@ -1,0 +1,30 @@
+
+{
+    "nome": "João",
+    "telefone": "(11) 98765-4321",
+    "email": "joao@email.com",
+    "pets": [{
+            "nome": "Bento",
+            "especie": "cachorro",
+            "idade": 4,
+            "porte": "Grande", 
+            "peso": 31.5,
+            "dificuldades": "Tem um pouco de medo de secador e fica ansioso perto de cães muito agitados.",
+            "preferencias": "Adora petiscos de frango, bolinha azul e carinho atrás das orelhas.",
+            "pelagem": "longa",
+            "sexo": "M"
+        }, 
+        {
+            "nome": "Lua",
+            "especie": "gato",
+            "idade": 2,
+            "porte": "Pequeno", 
+            "peso": 4.2,
+            "dificuldades": "Odeia toque.",
+            "preferencias": "Adora petiscos de frango e carinho atrás na cabeça.",
+            "pelagem": "longa",
+            "sexo": "F"
+        }],
+    "carrinho": [],
+    "plano": "/planos.json"
+}

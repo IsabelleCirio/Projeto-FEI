@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "nome": "Carinho",
+        "preço": "79,90",
+        "beneficios": {
+            "consultasAno": 2,
+            "descontoLoja": 0.1,
+            "descontoExamesComplexos": 0.15,
+            "vacinasEssenciaisInc": true,
+            "banhoMensalDesc": 0.2
+        }
+    },
+    {
+        "id": 2,
+        "nome": "Básico",
+        "preço": 49.90,
+        "beneficios": {
+            "consultasAno": 2,
+            "descontoLoja": 0.05,
+            "descontoExamesComplexos": 0.01,
+            "vacinasEssenciaisInc": false,
+            "banhoMensalDesc": 0.15
+        }
+    }
+]

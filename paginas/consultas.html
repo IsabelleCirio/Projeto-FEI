@@ -22,9 +22,11 @@
                     Conte para a gente quem precisa de cuidado.
                 </p>
             </div>
-            <form class="formulario-cons">
+
+            <form class="formulario-cons" id="formularioConsulta">
+
                 <div class="percurso">
-                    <span class="feito">
+                    <span class="feito atual">
                         1
                         <small>Pet</small>
                     </span>
@@ -39,33 +41,103 @@
                         <small>Detalhes</small>
                     </span>
                 </div>
-                <h3>
-                    Quem vem para a consulta?
-                </h3>
-                <div class="escolha">
-                    <label>
-                        <input type="radio" checked name="pet">
-                        <p class="pet-avatar dog">B</p>
-                        <b>
-                            Bento
-                            <small>Cachorro • 4 anos</small>
-                        </b>
-                        <i></i>
-                    </label>
-                    <label>
-                        <input type="radio" checked name="pet">
-                        <p class="pet-avatar cat">L</p>
-                        <b>
-                            Lua
-                            <small>Gata • 2 anos</small>
-                        </b>
-                        <i></i>
-                    </label>
+
+                <div class="agendamento">
+                    <!-- ETAPA 1: SELECIONAR PET -->
+                    <section class="etapa ativa" id="etapa1">
+                        <h3>Quem vem para a consulta?</h3>
+                        <div class="escolha">
+                            <label>
+                                <input type="radio" name="pet" value="Bento" checked>
+                                <p class="pet-avatar dog">B</p>
+                                <b>
+                                    Bento
+                                    <small>Cachorro • 4 anos</small>
+                                </b>
+                                <i></i>
+                            </label>
+                            <label>
+                                <input type="radio" name="pet" value="Lua">
+                                <p class="pet-avatar cat">L</p>
+                                <b>
+                                    Lua
+                                    <small>Gata • 2 anos</small>
+                                </b>
+                                <i></i>
+                            </label>
+                        </div>
+                        <button type="button" class="primario cheio" onclick="proximaEtapa()">
+                            Continuar
+                            <img src="../image/right-arrow.png" alt="Seta branca direita">
+                        </button>
+                    </section>
+
+
+                    <!-- ETAPA 2: ESCOLHER DATA -->
+                    <section class="etapa" id="etapa2" hidden>
+                        <h3>Quando deseja agendar?</h3>
+                        <div class="grid-campo">
+                            <label>
+                                Data
+                                <input type="date" id="dataConsulta" required>
+                            </label>
+                            <label>
+                                Horário
+                                <select id="horarioConsulta">
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:30" selected>10:30</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="16:30">16:30</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label>
+                            Serviço
+                            <select id="servicoConsulta">
+                                <option value="Consulta de rotina">Consulta de rotina</option>
+                                <option value="Vacinação">Vacinação</option>
+                                <option value="Dermatologia">Dermatologia</option>
+                                <option value="Banho e tosa">Banho e tosa</option>
+                            </select>
+                        </label>
+                        <div class="form-acoes">
+                            <button type="button" class="secundario" onclick="voltarEtapa()">
+                                Voltar
+                            </button>
+                            <button type="button" class="primario" onclick="proximaEtapa()">
+                                Continuar
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- ETAPA 3: DETALHES -->
+                    <section class="etapa" id="etapa3" hidden>
+                        <h3>Detalhes da consulta</h3>
+                        <label>
+                            Prazo de retirada do animal
+                            <select id="prazoRetirada">
+                                <option value="Logo após a consulta">Logo após a consulta</option>
+                                <option value="Até 1 hora depois">Até 1 hora depois</option>
+                                <option value="Até 2 horas depois">Até 2 horas depois</option>
+                            </select>
+                        </label>
+                        <label>
+                            Algo que a equipe precisa saber?
+                            <textarea
+                                id="observacoesConsulta"
+                                placeholder="Conte sobre sintomas, comportamento ou cuidados especiais..."
+                            ></textarea>
+                        </label>
+                        <div class="form-acoes">
+                            <button type="button" class="secundario" onclick="voltarEtapa()">
+                                Voltar
+                            </button>
+                            <button type="button" class="primario" onclick="finalizarAgendamento()">
+                                Confirmar agendamento
+                            </button>
+                        </div>
+                    </section>
                 </div>
-                <button class="primario cheio" onclick="">
-                    Continuar
-                    <img src="../image/right-arrow.png" alt="Seta branca direita">
-                </button>
             </form>
         </div>
     </main>
