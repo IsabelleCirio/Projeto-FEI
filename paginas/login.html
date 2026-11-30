@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Login - LigandoPets</title>
+</head>
+<body>
+
+    <main class="cadastro-login">
+        <div class="paginas login">
+            <div class="paginas-head">
+                <span class="mini-texto">LIGANDOPETS</span>
+                <h2>Bem-vindo de volta!</h2>
+                <p>Entre na sua conta para acessar seus serviços.</p>
+            </div>
+            <form class="formulario-cons" id="formLogin">
+                <label>
+                    E-mail
+                    <input type="email" id="emailLogin" placeholder="Digite seu e-mail" required>
+                </label>
+                <label>
+                    Senha
+                    <input type="password" id="senhaLogin" placeholder="Digite sua senha" required>
+                </label>
+                <button type="submit" class="primario cheio">
+                    Entrar
+                </button>
+                <p id="mensagemLogin" aria-live="polite"></p>
+                <p>
+                    Ainda não possui uma conta?
+                    <a href="cadastro.html">Cadastre-se</a>
+                </p>
+            </form>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase.js"></script>
+    <script src="../autenticacao.js"></script>
+</body>
+</html>

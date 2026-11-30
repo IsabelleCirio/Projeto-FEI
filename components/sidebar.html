@@ -9,23 +9,23 @@
     <nav class="sidebarNav">
         <!-- Ícones pegos no Flaticon -->
 
-        <div class="ativo" id="botao">
+        <div class="ativo" data-categoria="normal">
             <img src="/image/apartment.png" alt="Ícone de casa para a página principal">
             <a href="/index.html">Início</a>
         </div>
-        <div class="botoes-nav" id="botao">
+        <div class="botoes-nav" data-categoria="normal">
             <img src="/image/shopping-bag.png" alt="Ícone de bolsa de compra para página de loja">
             <a href="../paginas/loja.html">Loja</a>
         </div>
-        <div class="botoes-nav" id="botao">
+        <div class="botoes-nav" data-categoria="off-se-deslogado">
             <img src="/image/calendar.png" alt="Ícone de calendário para página de consultas">
             <a href="../paginas/consultas.html">Consultas</a>
         </div>
-        <div class="botoes-nav" id="botao">
+        <div class="botoes-nav" data-categoria="off-se-deslogado">
             <img src="/image/paw.png" alt="Ícone de pata para página de pets">
             <a href="../paginas/pets.html">Meus pets</a>
         </div>
-        <div class="botoes-nav" id="botao">
+        <div class="botoes-nav" data-categoria="off-se-deslogado">
             <img src="/image/user.png" alt="Ícone de usuário para página de conta">
             <a href="../paginas/conta.html">Conta e plano</a>
         </div>
@@ -35,7 +35,27 @@
         <p>Nossa equipe está aqui para ajudar você</p>
         <a href="">Falar com LigandoPets</a>
     </div>
-    <!-- <script>
-        verificadorTela()
-    </script> -->
 </aside>
+
+<div class="mobile-sidebar">
+    <button class="active" data-categoria="inicio">
+        <img src="/image/apartment.png" alt="Ícone de casa para a página principal">
+        <a href="/index.html">Início</a>
+    </button>
+    <button class="" data-categoria="loja">
+        <img src="/image/shopping-bag.png" alt="Ícone de bolsa de compra para página de loja">
+        <a href="../paginas/loja.html">Loja</a>
+    </button>
+    <button class="" data-categoria="consultas">
+        <img src="/image/calendar.png" alt="Ícone de calendário para página de consultas">
+        <a href="../paginas/consultas.html">Consultas</a>
+    </button>
+    <button class="" data-categoria="pets">
+        <img src="/image/paw.png" alt="Ícone de pata para página de pets">
+        <a href="../paginas/pets.html">Meus pets</a>
+    </button>
+    <button class="" data-categoria="conta">
+        <img src="/image/user.png" alt="Ícone de usuário para página de conta">
+        <a href="../paginas/conta.html">Conta e plano</a>
+    </button>
+</div>

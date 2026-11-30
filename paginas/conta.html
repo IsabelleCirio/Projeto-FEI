@@ -92,13 +92,63 @@
                     </p>
                 </div>
             </div>
+            <div class="cartao-conta endereco-conta">
+                <h3>Endereço de entrega</h3>
+                <form id="formEndereco">
+                    <label>
+                        Nome do destinatário
+                        <input type="text" id="destinatario" placeholder="Nome de quem receberá" required>
+                    </label>
+                    <div class="grid-campo">
+                        <label>
+                            CEP
+                            <input type="text" id="cep" placeholder="00000-000" maxlength="9" required>
+                        </label>
+                        <label>
+                            Número
+                            <input type="text" id="numero" placeholder="Número da residência" required>
+                        </label>
+                        <label>
+                            Rua ou avenida
+                            <input type="text" id="logradouro" placeholder="Nome da rua" required>
+                        </label>
+                        <label>
+                            Bairro
+                            <input type="text" id="bairro" placeholder="Bairro" required>
+                        </label>
+                        <label>
+                            Cidade
+                            <input type="text" id="cidade" placeholder="Cidade" required>
+                        </label>
+                        <label>
+                            Estado (UF)
+                            <input type="text" id="estado" placeholder="SC" maxlength="2" required>
+                        </label>
+                    </div>
+                    <label>
+                        Complemento
+                        <input type="text" id="complemento" placeholder="Apartamento, bloco, referência, etc">
+                    </label>
+                    <label>
+                        <input type="checkbox" id="enderecoPrincipal">Definir como endereço principal
+                    </label>
+                    <button type="submit" class="primario">Salvar endereço</button>
+                    <p id="mensagemEndereco"></p>
+                </form>
+
+            </div>
         </div>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase.js"></script>
     <script src="../script.js"></script>
     <script>
         carregarSidebar();
         carregarHeader();
         mostrarInformacoesConta();
+        configurarBuscaCep();
+        configurarFormularioEndereco();
+        carregarEnderecoCadastrado();
     </script>
 </body>
 </html>

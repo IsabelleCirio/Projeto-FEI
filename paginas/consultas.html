@@ -43,7 +43,6 @@
                 </div>
 
                 <div class="agendamento">
-                    <!-- ETAPA 1: SELECIONAR PET -->
                     <section class="etapa ativa" id="etapa1">
                         <h3>Quem vem para a consulta?</h3>
                         <div class="escolha">
@@ -72,8 +71,6 @@
                         </button>
                     </section>
 
-
-                    <!-- ETAPA 2: ESCOLHER DATA -->
                     <section class="etapa" id="etapa2" hidden>
                         <h3>Quando deseja agendar?</h3>
                         <div class="grid-campo">
@@ -109,8 +106,6 @@
                             </button>
                         </div>
                     </section>
-
-                    <!-- ETAPA 3: DETALHES -->
                     <section class="etapa" id="etapa3" hidden>
                         <h3>Detalhes da consulta</h3>
                         <label>
@@ -141,6 +136,8 @@
             </form>
         </div>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../supabase.js"></script>
     <script src="../script.js"></script>
     <script>
         carregarSidebar();

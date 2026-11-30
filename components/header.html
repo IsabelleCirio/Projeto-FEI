@@ -1,11 +1,18 @@
 
 <header>
     <div class="pesquisa">
-        <img src="/image/search.png" alt="">
-        <input type="text" placeholder="Buscar produtos ou serviços">
+        <img src="/image/search.png" alt="Lupa">
+        <input type="text" id="pesquisa-produtos" placeholder="Buscar produtos ou serviços">
     </div>
-
     <div class="botoes-uteis">
+        <div id="autenticacao-header">
+            <a href="/paginas/login.html" class="secundario">
+                Entrar
+            </a>
+            <a href="/paginas/cadastro.html" class="primario">
+                Cadastrar
+            </a>
+        </div>
         <button type="button" onclick="irCarrinho()" class="carrinho">
             <img src="../image/cart.png" alt="Carrinho de compra">
         </button>

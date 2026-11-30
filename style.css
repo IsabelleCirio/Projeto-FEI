@@ -38,24 +38,61 @@ a {
     z-index: 20;
 }
 
+.mobile-sidebar {
+    display: none;
+}
+
 @media (max-width: 720px) {
-  .mobile-nav {
-        display: flex;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 66px;
-        background: #fff;
-        border-top: 1px solid #e6e5de;
-        z-index: 30;
-        justify-content: space-around;
-        padding-bottom: 4px;
+    .sidebar {
+        display: none;
+    }
+
+    .mobile-sidebar {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 66px;
+            background: #fff;
+            border-top: 1px solid #e6e5de;
+            z-index: 30;
+            justify-content: space-around;
+            padding-bottom: 4px;
+    }
+}
+
+@media (max-width: 720px) {
+  .mobile-sidebar button.active {
+    color: #a23821;
+  }
+}
+@media (max-width: 720px) {
+  .mobile-sidebar button {
+    background: none;
+    border: 0;
+    color: #84928e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 720px) {
+  .mobile-nav small {
+    font-size: 8px;
   }
 }
 
 button {
     cursor: pointer;
+}
+
+.escondido {
+    display: none !important;
 }
 
 .pesquisa {
@@ -71,10 +108,29 @@ button {
         display: flex;
 }
 
+@media (max-width: 720px) {
+    .pesquisa {
+        display: none;
+    }
+}
+
+.cadastro-login {
+    width: 100%; 
+    margin: 0;
+}
+
 main {
     width: calc(100% - 248px);
     min-height: 100vh;
     margin-left: 248px;
+}
+
+@media (max-width: 720px) {
+    main {
+        width: 100%;
+        margin: 0;
+        padding-bottom: 68px;
+    }
 }
 
 header {
@@ -87,6 +143,20 @@ header {
     display: flex;
     position: sticky;
     top: 0;
+}
+
+@media (max-width: 720px) {
+    header {
+        height: 65px;
+        padding: 0 4%;
+    }
+}
+
+#autenticacao-header {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 5px;
 }
 
 @media (max-width: 720px) {
@@ -263,6 +333,10 @@ textarea {
     padding: 54px 6% 70px;
 }
 
+.login {
+    max-width: 600px;
+}
+
 @media (max-width: 720px) {
   .page {
     padding: 32px 4%;
@@ -297,6 +371,9 @@ textarea {
     border-radius: 22px;
 }
 
+.cartao-beneficio {
+    margin-bottom: 20px;
+}
 
 /* === PÁGINA PRINCIPAL (index.html) === */
 
@@ -376,6 +453,12 @@ textarea {
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
     display: grid;
+}
+@media (max-width: 720px) {
+  .grid-produtos, .grid-produtos.four {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
 }
 
 .card-produto {
