@@ -54,7 +54,7 @@ if (formularioLogin) {
         mensagem.textContent = "Realizando login...";
         botao.disabled = true;
 
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
+        const {data, error} = await supabaseClient.auth.signInWithPassword({
             email: email,
             password: senha
         });
@@ -66,8 +66,6 @@ if (formularioLogin) {
             mensagem.textContent = "E-mail ou senha incorretos.";
             return;
         }
-
-        console.log("Login realizado:", data.user);
 
         mensagem.textContent = "Login realizado com sucesso!";
 
